@@ -1,7 +1,7 @@
 export const contact = {
   number: "918015337404",
   phone: "+91 80153 37404",
-  email: "elitexmedia.offl@gmail.com",
+  email: "",
   socials: [
     ["Instagram", "https://www.instagram.com/elitexmedia.offl/"],
     ["Facebook", "https://www.facebook.com/profile.php?id=61590552353168"],
@@ -52,4 +52,4 @@ type Client = { name: string; logoSrc: string; approved: boolean };
 const clients: Client[] = [];
 export const approvedClients = clients.filter(({ approved, name, logoSrc }) => approved && name && logoSrc);
 export const previewClients = process.env.NODE_ENV === "development" && process.env.ELITEX_CLIENT_PREVIEW !== "false";
-export const navigation = [["About", "#about"], ["Services", "#services"], ["Plans", "#plans"], ...(approvedClients.length || previewClients ? [["Clients", "#clients"]] : []), ["Contact", "#contact"]];
+export const navigation = [["About", "#about"], ["Services", "#services"], ["Plans", "#plans"], /*...(approvedClients.length || previewClients ? [["Clients", "#clients"]] : []),*/ ["Contact", "#contact"]];

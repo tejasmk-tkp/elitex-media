@@ -51,7 +51,7 @@ export default function Home() {
           <h1 id="hero-title">We Build Brands<br /><span>People Remember.</span></h1>
           <div className="hero-brand" style={{ "--brand-mask": `url("${asset("/brand/metallic.webp")}")` } as React.CSSProperties}><Image src={asset("/brand/metallic.webp")} width={850} height={344} preload alt="EliteX Media" /></div>
           <p className="hero-tagline">Elegance in Every Pixel.</p>
-          <div className="hero-actions"><Enquire>Let’s Build Your Brand</Enquire><a className="button secondary" href="#services">Explore Services</a></div>
+          <div className="hero-actions"><Enquire>Let’s Build a Brand,Together!</Enquire><a className="button secondary" href="#services">Explore Services</a></div>
         </div>
         <a className="scroll-cue" href="#about"><ArrowDown size={15} aria-hidden="true" /> Scroll to explore</a>
       </section>
@@ -92,15 +92,14 @@ export default function Home() {
             <Enquire message={planMessage(plan)} variant={index === plans.length - 1 ? "" : "secondary"}>Enquire Now<span className="sr-only"> about {plan.name}</span></Enquire>
           </article>)}
         </div>
-        <p className="pricing-note">All prices are monthly and inclusive of GST. Advertising expenditure is charged separately. Poster and reel quantities are total monthly deliverables.</p>
       </section>
 
       <section id="custom-services" className="section wrap custom-section">
-        <div className="custom-copy" data-reveal><p className="eyebrow">Custom services</p><h2>Not Everything Fits <em>Inside a Package.</em></h2><p>Need a single promotional creative, a custom reel, video editing or a tailored branding or marketing solution? All our services are available independently, without a monthly package. Tell us what you need and we’ll discuss a custom quotation.</p><Enquire message={custom}>Request a Custom Quote</Enquire></div>
+        <div className="custom-copy" data-reveal><p className="eyebrow">Custom services</p><h2>Not Everything Fits <em>Inside a Package.</em></h2><p>Need a single promotional creative, a custom reel, video editing or a tailored branding or marketing solution? All our services are available independently, without a monthly package. Tell us what you need and we’ll discuss.</p><Enquire message={custom}>Request a Custom Quote</Enquire></div>
         <div className="custom-art" aria-hidden="true">{creativeTiles.map(([Icon, label]) => <div className="tile" key={label}><Icon size={30} strokeWidth={1.2} />{label}</div>)}</div>
       </section>
 
-      {(previewClients || approvedClients.length > 0) && <section id="clients" className="section wrap" tabIndex={-1}><h2>Brands We&apos;ve Worked With.</h2><div className="clients-grid">{approvedClients.length ? approvedClients.map(({ name, logoSrc }) => <Image key={name} src={asset(logoSrc)} width={180} height={80} alt={name} loading="lazy" />) : Array.from({ length: 4 }, (_, index) => <div key={index}>Logo placeholder</div>)}</div></section>}
+      {/*{(previewClients || approvedClients.length > 0) && <section id="clients" className="section wrap" tabIndex={-1}><h2>Brands We&apos;ve Worked With.</h2><div className="clients-grid">{approvedClients.length ? approvedClients.map(({ name, logoSrc }) => <Image key={name} src={asset(logoSrc)} width={180} height={80} alt={name} loading="lazy" />) : Array.from({ length: 4 }, (_, index) => <div key={index}>Logo placeholder</div>)}</div></section>}*/}
 
       <section id="contact" className="contact section" tabIndex={-1}>
         <div className="contact-field" aria-hidden="true"><Orbit /></div>
