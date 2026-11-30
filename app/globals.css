@@ -97,8 +97,7 @@ h2 em, h1 span { font-style: normal; color: #93b4e9; background: linear-gradient
 .service-progress { display: none; }
 .pinned .services-heading { margin-bottom: 18px; }
 .pinned .services-heading h2 { font-size: clamp(2.45rem, 4.8vw, 4.3rem); }
-.pinned .service-progress, .scroll-showcase .service-progress { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 14px 0; }
-.scroll-showcase .service-progress { position: sticky; z-index: 3; top: 86px; padding: 10px 12px; border: 1px solid #284163; border-radius: 10px; background: #0b1425; }
+.pinned .service-progress { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 14px 0; }
 .service-progress span { padding-top: 8px; border-top: 2px solid #2d466b; font-size: .875rem; color: #a0b0c8; }
 .service-progress span.current { border-color: #69a7ff; color: #e1edff; }
 .pinned .service-cards { position: relative; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; min-height: 340px; }
@@ -201,6 +200,16 @@ h2 em, h1 span { font-style: normal; color: #93b4e9; background: linear-gradient
   .hero { padding-top: 89px; padding-bottom: 64px; }
   .hero h1 { font-size: clamp(2.8rem, 11vh, 4.5rem); }
   .hero-brand { width: min(230px, 36vw); margin-top: 16px; }
+}
+@media (max-height: 759px) and (min-width: 768px) {
+  .pinned .services-heading h2 { max-width: none; font-size: clamp(2rem, 3.2vw, 3.25rem); }
+  .pinned .services-heading .eyebrow { margin-bottom: 8px; }
+  .pinned .service-progress { margin-block: 8px; }
+  .pinned .service-cards, .pinned .service-card { min-height: 0; }
+  .pinned .service-card { padding: 16px; }
+  .pinned .service-copy ul { margin-top: 12px; }
+  .pinned.overview .service-card { padding: 12px; }
+  .pinned.overview .service-copy { font-size: .875rem; line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

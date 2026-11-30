@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
-const desktopShowcase = "(min-width: 1024px) and (min-height: 760px)";
+const desktopShowcase = "(min-width: 768px)";
+const wideHero = "(min-width: 1024px) and (min-height: 760px)";
 const stackedLayout = "(max-width: 767px)";
 const motionAllowed = "(prefers-reduced-motion: no-preference)";
 
@@ -115,7 +116,7 @@ export default function Motion() {
       gsap.fromTo(".hero-content > :not(.hero-brand), .hero-brand img", { y: 12, opacity: 0.82 }, { ...entered, stagger: 0.06 });
     });
 
-    media.add({ desktop: desktopShowcase, stacked: stackedLayout, motion: motionAllowed }, ({ conditions }) => {
+    media.add({ desktop: wideHero, stacked: stackedLayout, motion: motionAllowed }, ({ conditions }) => {
       if (!conditions?.motion) return;
       const desktop = conditions.desktop;
       gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.55 } })
@@ -145,48 +146,6 @@ export default function Motion() {
     media.add(`${stackedLayout} and ${motionAllowed}`, () => {
       const cleanups = gsap.utils.toArray<HTMLElement>(".service-cards, .plan-grid").map(slideCards);
       return () => cleanups.forEach(cleanup => cleanup());
-    });
-
-    media.add({ desktop: desktopShowcase, stacked: stackedLayout, motion: motionAllowed }, ({ conditions }) => {
-      if (!conditions?.motion || conditions.desktop || conditions.stacked) return;
-      const stage = document.querySelector(".service-stage");
-      if (!stage) return;
-      const cards = [...stage.querySelectorAll<HTMLElement>(".service-card")];
-      const labels = [...stage.querySelectorAll(".service-progress span")];
-      stage.classList.add("scroll-showcase");
-
-      cards.forEach((card, index) => {
-        const art = card.querySelector(".service-art");
-        const orbit = art?.querySelector(".orbit");
-        if (!art || !orbit) return;
-
-        gsap.fromTo(card, { y: 24, opacity: 0.65 }, {
-          y: 0, opacity: 1, duration: 0.65, ease: "power2.out", clearProps: "transform,opacity",
-          scrollTrigger: { trigger: card, start: "top 90%", once: true },
-        });
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top center",
-          onEnter: () => labels[index]?.classList.add("current"),
-          onLeaveBack: () => labels[index]?.classList.remove("current"),
-        });
-        gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            start: "top 85%",
-            end: "bottom 30%",
-            scrub: 0.55,
-          },
-        })
-          .fromTo(art, { opacity: 0.35 }, { opacity: 0.65, duration: 0.45 }, 0)
-          .to(art, { opacity: 0.35, duration: 0.55 })
-          .to(orbit, { rotation: "+=22", scale: 1.12, duration: 1 }, 0);
-      });
-
-      return () => {
-        stage.classList.remove("scroll-showcase");
-        labels.forEach(label => label.classList.remove("current"));
-      };
     });
 
     media.add(`${desktopShowcase} and ${motionAllowed}`, () => {
