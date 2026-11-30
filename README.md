@@ -32,4 +32,4 @@ Serve the generated `out/` directory with any static web host. For a local produ
 
 ## GitHub Pages
 
-Push the extracted source to a GitHub repository with a `main` branch. In **Settings → Pages**, set **Source** to **GitHub Actions**. Then run **Deploy to GitHub Pages** from the Actions tab once if the initial push happened before Pages was enabled. Future pushes to `main` automatically build and deploy the static export. The workflow configures the repository base path from GitHub Pages settings.
+In **Settings → Pages**, set **Source** to **GitHub Actions**. Pushes and pull request merges into `master` (this repository’s default branch) or `main` automatically build and deploy the static export. You can also run **Deploy Next.js to GitHub Pages** from the Actions tab. The workflow configures the repository base path from GitHub Pages settings.
