@@ -120,7 +120,7 @@ export default function Motion() {
       const desktop = conditions.desktop;
       gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.55 } })
         .to(".hero-field .orbit", { scale: 1.19, y: desktop ? 120 : 72, rotate: 9, duration: 0.7 }, 0)
-        .to(".hero-brand", { scale: 1.08, y: desktop ? 34 : 22, duration: 0.65 }, 0)
+        .to(".hero-brand", { scale: 1.08, transformOrigin: "center bottom", duration: 0.65 }, 0)
         .to(".hero-field", { opacity: 0.18, duration: 0.45 }, 0.55);
 
       const animateOnEntry = (group: string, item: string, start: string, animate: (target: string | HTMLElement) => void) => {
